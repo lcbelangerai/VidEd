@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vided"
+version = "0.1.0"
+description = "A simple desktop video trimmer with frame-exact MP4 export"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["PySide6>=6.5"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.gui-scripts]
+vided = "vided.app:main"
+
+[tool.setuptools]
+packages = ["vided"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

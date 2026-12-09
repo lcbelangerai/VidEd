@@ -52,6 +52,11 @@ Name: "{autodesktop}\VidEd"; Filename: "{app}\VidEd.exe"; Tasks: desktopicon
 [Run]
 Filename: "{app}\VidEd.exe"; Description: "{cm:LaunchProgram,VidEd}"; Flags: nowait postinstall skipifsilent
 
+[Registry]
+; VidEd's saved preferences (last folder, quality). Not created here, only
+; removed on uninstall so nothing is left behind.
+Root: HKCU; Subkey: "Software\VidEd"; Flags: uninsdeletekey dontcreatekey
+
 [UninstallDelete]
 ; FFmpeg downloaded by the installer.
 Type: filesandordirs; Name: "{app}\bin"

@@ -30,7 +30,24 @@ export jumps straight to the cut.
 | Mouse wheel on timeline | Zoom in / out around the pointer |
 | Shift+drag or middle-drag on timeline | Pan |
 
-## Install and run
+## Install on Windows 11
+
+Download `VidEd-Setup-<version>.exe` from the repository's **Releases** page
+(or from the **Windows installer** workflow run under **Actions**) and run it.
+
+Python and Qt are bundled inside VidEd. The installer checks for the other
+things VidEd needs, **FFmpeg** and the **Microsoft Visual C++ Redistributable**,
+lists any that are missing and asks whether to install them. If you answer
+**Yes**, it downloads and installs them for you. FFmpeg goes into VidEd's own
+`bin` folder and is removed when you uninstall VidEd.
+
+To build the installer yourself on Windows, install Python 3.12 and Inno Setup 6
+(`winget install JRSoftware.InnoSetup`), then run
+`powershell -File packaging\windows\build.ps1` from the repository root.
+To publish a release, push a tag such as `v0.1.0`. GitHub Actions builds the
+installer and attaches it to the release.
+
+## Install and run from source
 
 You need **Python 3.10+** and **FFmpeg** (both `ffmpeg` and `ffprobe`).
 
@@ -48,15 +65,6 @@ You need **Python 3.10+** and **FFmpeg** (both `ffmpeg` and `ffprobe`).
 VidEd looks for FFmpeg in the `VIDED_FFMPEG` / `VIDED_FFPROBE` environment
 variables first, then in a `bin` folder next to the app, then on your PATH.
 
-### Building a standalone app
-
-```sh
-pip install pyinstaller
-pyinstaller --windowed --name VidEd --collect-all PySide6 -p . vided/__main__.py
-```
-
-Copy `ffmpeg` and `ffprobe` into `dist/VidEd/bin/` so the app works on a
-computer without FFmpeg installed.
 
 ## How the frame-exact export works
 

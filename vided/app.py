@@ -560,6 +560,12 @@ def main(argv: list[str] | None = None) -> int:
     app = QApplication(argv)
     app.setApplicationName("VidEd")
     win = MainWindow()
+    if "--self-test" in argv[1:]:
+        # Used by the Windows build to check the packaged app starts and its
+        # Qt Multimedia plugins load. Exits 0 on success.
+        win.show()
+        QTimer.singleShot(500, app.quit)
+        return app.exec()
     win.show()
     if len(argv) > 1 and Path(argv[1]).is_file():
         QTimer.singleShot(0, lambda: win.load(argv[1]))

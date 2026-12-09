@@ -15,8 +15,10 @@ class ToolMissingError(RuntimeError):
 def _candidate_dirs() -> list[Path]:
     dirs = []
     if getattr(sys, "frozen", False):  # PyInstaller build
-        base = Path(getattr(sys, "_MEIPASS", Path(sys.executable).parent))
-        dirs += [base, base / "bin", Path(sys.executable).parent]
+        exe_dir = Path(sys.executable).parent
+        base = Path(getattr(sys, "_MEIPASS", exe_dir))
+        # The Windows installer puts its own FFmpeg copy in <install dir>\bin.
+        dirs += [exe_dir / "bin", exe_dir, base / "bin", base]
     here = Path(__file__).resolve().parent
     dirs += [here / "bin", here.parent / "bin"]
     return dirs
